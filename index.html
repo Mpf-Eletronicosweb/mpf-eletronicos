@@ -89,30 +89,41 @@
   <section class="categorias container">
     <h2 class="section-title">Nossas Marcas</h2>
     <div class="categorias-grid">
-      <div class="categoria-card" onclick="filtrarCategoria('mox')">
-        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&q=80" alt="MOX">
-        <h3>MOX</h3>
+      
+      <div class="categoria-card" onclick="filtrarCategoria('H\'MASTON')">
+        <img src="img/fonte-hmaston.png" alt="H'MASTON">
+        <h3>H'MASTON</h3>
       </div>
-      <div class="categoria-card" onclick="filtrarCategoria('dotcell')">
-        <img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=400&q=80" alt="Dotcell">
-        <h3>Dotcell</h3>
+
+      <div class="categoria-card" onclick="filtrarCategoria('PMCELL')">
+        <img src="img/fone-pmcell.png" alt="PMCELL">
+        <h3>PMCELL</h3>
       </div>
-      <div class="categoria-card" onclick="filtrarCategoria('sony')">
-        <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=400&q=80" alt="Sony">
-        <h3>Sony</h3>
+
+      <div class="categoria-card" onclick="filtrarCategoria('Películas')">
+        <img src="img/pelicula-vidro.png" alt="Películas">
+        <h3>Películas</h3>
       </div>
-      <div class="categoria-card" onclick="filtrarCategoria('philips')">
-        <img src="https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=400&q=80" alt="Philips">
-        <h3>Philips</h3>
+
+      <div class="categoria-card" onclick="filtrarCategoria('WALLO')">
+        <img src="img/cabo-wallo.png" alt="WALLO">
+        <h3>WALLO</h3>
       </div>
-    </div>
+
+    </div> 
   </section>
 
-  <!-- ===== PRODUTOS ===== -->
+   <!-- ===== PRODUTOS ===== -->
   <section class="produtos container">
     <h2 class="section-title" id="tituloProdutos">Produtos em Destaque</h2>
+    <!-- Botão para limpar o filtro (inicialmente escondido) -->
+    <div style="text-align: center; margin-bottom: 20px;">
+      <button id="btnLimparFiltro" onclick="renderizarProdutos(produtos); document.getElementById('tituloProdutos').innerText = 'Produtos em Destaque'; this.style.display = 'none';" style="display: none; background: transparent; color: #00d4ff; border: 1px solid #00d4ff; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; transition: 0.3s;">
+        <i class="fas fa-undo"></i> Ver Todos os Produtos
+      </button>
+    </div>
     <div class="produtos-grid" id="produtosGrid"></div>
-  </section>
+  </section>>
 
   <!-- ===== MODAL DE PRODUTO ===== -->
   <div class="modal" id="modalProduto">
@@ -154,7 +165,7 @@
           <span>TOTAL:</span>
           <strong id="total">R$ 0,00</strong>
         </div>
-               <!-- BOTÃO DO PIX -->
+        
         <button type="button" onclick="abrirPix()" style="width:100%; margin-top:15px; background: #00d4ff; color: #0a0e1a; padding: 16px; border: none; border-radius: 30px; font-weight: 700; font-size: 1.05rem; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;">
           <i class="fas fa-qrcode"></i> Pagar com PIX
         </button>
@@ -228,7 +239,6 @@
         <button class="auth-tab" id="tabCadastro" onclick="mudarAba('cadastro')">Cadastrar</button>
       </div>
 
-      <!-- FORM LOGIN -->
       <form id="formLogin" class="auth-form" onsubmit="fazerLogin(event)">
         <h2>Bem-vindo! 👋</h2>
         <input type="email" id="loginEmail" placeholder="E-mail" required>
@@ -239,12 +249,9 @@
         </p>
       </form>
 
-      <!-- FORM CADASTRO -->
-      <      <!-- FORM CADASTRO -->
       <form id="formCadastro" class="auth-form" style="display:none;" onsubmit="fazerCadastro(event)">
         <h2>Criar conta 🚀</h2>
         
-        <!-- Abas Consumidor / Lojista -->
         <div class="auth-tabs" style="margin-bottom: 15px; background: transparent; padding: 0;">
           <button type="button" class="auth-tab active" id="tabConsumidor" onclick="mudarTipoConta('consumidor')">Consumidor</button>
           <button type="button" class="auth-tab" id="tabLojista" onclick="mudarTipoConta('lojista')">Lojista</button>
@@ -256,14 +263,12 @@
         <input type="email" id="cadEmail" placeholder="E-mail" required>
         <input type="tel" id="cadTelefone" placeholder="Telefone / WhatsApp" required>
         
-        <!-- Campo CNPJ (Só aparece se for Lojista) -->
-        <input type="tel" id="cadCnpj" placeholder="CNPJ (Apenas números)" style="display:none;" maxlength="14" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
-        
+        <input type="tel" id="cadCnpj" placeholder="CNPJ (Apenas números)" style="display:none;" maxlength="14" oninput="this.value = this.value.replace(/[^0-9]/g, '')">         
         <input type="password" id="cadSenha" placeholder="Senha (mín. 8 caracteres)" minlength="8" required>
         <input type="password" id="cadSenha2" placeholder="Confirmar senha" minlength="8" required>
         <button class="btn-primary" type="submit">Criar conta</button>
       </form>
-      <!-- ESQUECI A SENHA -->
+
       <form id="formRecuperar" class="auth-form" style="display:none;" onsubmit="recuperarSenha(event)">
         <h2>Recuperar Senha 🔑</h2>
         <p style="font-size: 0.85rem; color: #7a8599; text-align: center; margin-bottom: 15px;">Digite seu e-mail cadastrado e enviaremos a senha para o seu WhatsApp.</p>
@@ -272,7 +277,6 @@
         <button type="button" class="btn-limpar" onclick="mudarAba('login')" style="margin-top:10px;">Voltar ao Login</button>
       </form>
 
-      <!-- ÁREA LOGADO -->
       <div id="areaLogado" style="display:none;">
         <h2>Minha Conta</h2>
         <div class="user-info">
@@ -288,7 +292,6 @@
         <button class="btn-limpar" onclick="fazerLogout()">Sair da conta</button>
       </div>
 
-      <!-- ÁREA DE EDITAR PERFIL -->
       <form id="formEditarPerfil" class="auth-form" style="display:none;" onsubmit="salvarEdicaoPerfil(event)">
         <h2>Editar Perfil ✏️</h2>
         <input type="text" id="editNome" placeholder="Nome completo" required>
@@ -298,6 +301,7 @@
       </form>
     </div>
   </div>
+
   <!-- ===== MODAL PAGAMENTO PIX ===== -->
   <div class="modal" id="modalPix">
     <div class="modal-content small pix-modal">
@@ -310,12 +314,10 @@
       </div>
 
       <div class="pix-qrcode-box">
-        <!-- Se você tiver a imagem do QR Code, troque o 'src' abaixo pelo caminho da sua imagem -->
-<img src="icons/qrcode-pix.png" alt="QR Code PIX" style="width: 180px; height: 180px; border-radius: 10px;">
-        <div class="pix-copia-cola">
+        <img src="./qrcode-pix.png" alt="QR Code PIX" style="width: 180px; height: 180px; border-radius: 10px;">
         <label>Chave PIX (Aleatória):</label>
         <div class="input-group">
-          <input type="text" id="chavePix" value= "67d7979c-5808-41d3-9b15-44037dfe66f7" readonly>
+          <input type="text" id="chavePix" value="67d7979c-5808-41d3-9b15-44037dfe66f7" readonly>
           <button id="btnCopiarPix" onclick="copiarChavePix()"><i class="fas fa-copy"></i> Copiar</button>
         </div>
       </div>
@@ -327,6 +329,7 @@
       </div>
     </div>
   </div>
+
   <!-- ===== BANNER INSTALAR PWA ===== -->
   <div id="pwaInstallBanner" class="pwa-banner">
     <div class="pwa-banner-content">
@@ -351,6 +354,7 @@
   <div id="toast" class="toast"></div>
 
   <!-- SCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
 </body>
 </html>

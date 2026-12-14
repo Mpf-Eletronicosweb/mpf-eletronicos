@@ -1,30 +1,95 @@
-  // ============================================================
+// ============================================================
 // ========== MPF ELETRÔNICOS - SCRIPT FINAL ==================
 // ============================================================
+// ========== CONEXÃO SUPABASE ==========
+const SUPABASE_URL = 'https://anadnarqtcfqzmlqhqfv.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_RIAp5FbFH7EmSXVZBMQgSQ_znR4lULT';
 
-const WHATSAPP_LOJA = '5521999294181'; 
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const produtos = [
-  { id: 1, nome: 'Fone MOX Pro', marca: 'mox', preco: 299.90, desc: 'Fone bluetooth com cancelamento de ruído e bateria de 30h.',
-    fotos: ['https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600', 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600', 'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=600', 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600', 'https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=600'] },
-  { id: 2, nome: 'Caixa MOX Sound', marca: 'mox', preco: 449.90, desc: 'Caixa de som portátil à prova d\'água com 40W.',
-    fotos: ['https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600', 'https://images.unsplash.com/photo-1589003077984-894e133dabab?w=600', 'https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600', 'https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=600', 'https://images.unsplash.com/photo-1518444065439-e933c06ce9cd?w=600'] },
-  { id: 3, nome: 'Smartphone Dotcell X', marca: 'dotcell', preco: 1899.00, desc: 'Tela 6.7", 128GB, câmera tripla 64MP.',
-    fotos: ['https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600', 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600', 'https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600', 'https://images.unsplash.com/photo-1567581935884-3349723552ca?w=600', 'https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=600'] },
-  { id: 4, nome: 'Tablet Dotcell Pad', marca: 'dotcell', preco: 1499.00, desc: 'Tablet 10.5", 64GB, ideal para estudos e trabalho.',
-    fotos: ['https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600', 'https://images.unsplash.com/photo-1561154464-82e9adf32764?w=600', 'https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?w=600', 'https://images.unsplash.com/photo-1542751110-97427bbecf20?w=600', 'https://images.unsplash.com/photo-1587033411391-5d9e51cce126?w=600'] },
-  { id: 5, nome: 'Sony WH-1000XM5', marca: 'sony', preco: 2499.00, desc: 'Headphone premium com cancelamento de ruído líder de mercado.',
-    fotos: ['https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600', 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600', 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=600', 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600', 'https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=600'] },
-  { id: 6, nome: 'Sony Xperia 5', marca: 'sony', preco: 3299.00, desc: 'Smartphone com câmera profissional e tela 4K.',
-    fotos: ['https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=600', 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600', 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600', 'https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600', 'https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=600'] },
-  { id: 7, nome: 'Philips Fone SHB', marca: 'philips', preco: 349.90, desc: 'Fone bluetooth com design ergonômico e som cristalino.',
-    fotos: ['https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600', 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600', 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600', 'https://images.unsplash.com/photo-1484704849700-f032a568e944?w=600', 'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=600'] },
-  { id: 8, nome: 'Philips Caixa BT', marca: 'philips', preco: 599.90, desc: 'Caixa de som bluetooth 30W com graves profundos.',
-    fotos: ['https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600', 'https://images.unsplash.com/photo-1589003077984-894e133dabab?w=600', 'https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=600', 'https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600', 'https://images.unsplash.com/photo-1518444065439-e933c06ce9cd?w=600'] }
-];
+console.log('Supabase carregado:', !!window.supabase);
+console.log('Cliente criado:', !!supabaseClient);
 
+const WHATSAPP_LOJA = '5521999294181';
 const formatBRL = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
+// ========== PRODUTOS ==========
+const produtos = [
+  {
+    id: 1,
+    nome: "Cabo Carregador Turbo Wallo B-11",
+    marca: "WALLO",
+    categoria: "conectividade",
+    preco: 9.90,
+    descricao: "Carregamento rápido de 66W, transferência de dados de até 480 Mbps e chip inteligente certificado. Escolha a versão: USB Tipo C, Lightning ou V8.",
+    fotos: ["img/cabo-wallo.png"]
+  },
+  {
+    id: 2,
+    nome: "Fonte USB H'Maston F001 3.1A",
+    marca: "H'MASTON",
+    categoria: "conectividade",
+    preco: 12.90,
+    descricao: "Carregador de parede com saída USB-A e corrente de até 3.1A. Bivolt, plugue de 2 pinos. Vendida só a fonte (cabo não incluso).",
+    fotos: ["img/fonte-hmaston.png"]
+  },
+  {
+    id: 3,
+    nome: "Fone de Ouvido PMCELL FO-11",
+    marca: "PMCELL",
+    categoria: "áudio",
+    preco: 7.90,
+    descricao: "Fone intra-auricular com microfone e controle no cabo. Plugue P2 de 3.5mm, cabo de 1.2m. Ideal para reposição.",
+    fotos: ["img/fone-pmcell.png"]
+  },
+  {
+    id: 4,
+    nome: "Carregador Veicular PMCELL CV-22",
+    marca: "PMCELL",
+    categoria: "conectividade",
+    preco: 9.90,
+    descricao: "Duas saídas USB (2.4A) para carregar no celular no carro, caminhão ou van. Compatível com acendedor de cigarro de 12-24V.",
+    fotos: ["img/carregador-veicular.png"]
+  },
+  {
+    id: 5,
+    nome: "Película de Vidro 3D - iPhone (Kit 10 unid.)",
+    marca: "Películas",
+    categoria: "proteção",
+    preco: 6.90,
+    descricao: "Kit com 10 películas de vidro 3D para iPhone.\n\nTabela de Atacado:\nLeve 10 un.: R$ 6,90 cada\nLeve 50 un.: R$ 5,90 cada\nLeve 100 un.: R$ 5,40 cada\n\n💡 Dica: Monte seu mix com as 4 marcas!",
+    fotos: ["img/pelicula-vidro.png"]
+  },
+  {
+    id: 6,
+    nome: "Película de Vidro 3D - Samsung (Kit 10 unid.)",
+    marca: "Películas",
+    categoria: "proteção",
+    preco: 6.90,
+    descricao: "Kit com 10 películas de vidro 3D para Samsung.\n\nTabela de Atacado:\nLeve 10 un.: R$ 6,90 cada\nLeve 50 un.: R$ 5,90 cada\nLeve 100 un.: R$ 5,40 cada\n\n💡 Dica: Monte seu mix com as 4 marcas!",
+    fotos: ["img/pelicula-vidro.png"]
+  },
+  {
+    id: 7,
+    nome: "Película de Vidro 3D - Motorola (Kit 10 unid.)",
+    marca: "Películas",
+    categoria: "proteção",
+    preco: 6.90,
+    descricao: "Kit com 10 películas de vidro 3D para Motorola.\n\nTabela de Atacado:\nLeve 10 un.: R$ 6,90 cada\nLeve 50 un.: R$ 5,90 cada\nLeve 100 un.: R$ 5,40 cada\n\n💡 Dica: Monte seu mix com as 4 marcas!",
+    fotos: ["img/pelicula-vidro.png"]
+  },
+  {
+    id: 8,
+    nome: "Película de Vidro 3D - Xiaomi (Kit 10 unid.)",
+    marca: "Películas",
+    categoria: "proteção",
+    preco: 6.90,
+    descricao: "Kit com 10 películas de vidro 3D para Xiaomi.\n\nTabela de Atacado:\nLeve 10 un.: R$ 6,90 cada\nLeve 50 un.: R$ 5,90 cada\nLeve 100 un.: R$ 5,40 cada\n\n💡 Dica: Monte seu mix com as 4 marcas!",
+    fotos: ["img/pelicula-vidro.png"]
+  }
+];
+
+// ========== TOAST ==========
 function mostrarToast(msg, tipo = 'sucesso') {
   const toast = document.getElementById('toast');
   if (!toast) return alert(msg);
@@ -64,7 +129,6 @@ if (slides.length > 0 && dotsContainer) {
 
 // ========== PRODUTOS E MODAL ==========
 const grid = document.getElementById('produtosGrid');
-
 function renderizarProdutos(lista) {
   if (!grid) return;
   grid.innerHTML = lista.map(p => `
@@ -78,14 +142,15 @@ function renderizarProdutos(lista) {
       </div>
     </div>
   `).join('');
-}
-renderizarProdutos(produtos);
-
-window.filtrarCategoria = function (marca) {
+}window.filtrarCategoria = function (marca) {
   const filtrados = produtos.filter(p => p.marca === marca);
   document.getElementById('tituloProdutos').innerText = `Produtos ${marca.toUpperCase()}`;
   renderizarProdutos(filtrados);
   document.querySelector('.produtos')?.scrollIntoView({ behavior: 'smooth' });
+  
+  // Mostra o botão de limpar filtro
+  const btn = document.getElementById('btnLimparFiltro');
+  if (btn) btn.style.display = 'inline-block';
 };
 
 let produtoSelecionado = null;
@@ -98,7 +163,7 @@ window.abrirModal = function (id) {
   document.getElementById('modalMarca').innerText = p.marca;
   document.getElementById('modalNome').innerText = p.nome;
   document.getElementById('modalPreco').innerText = formatBRL(p.preco);
-  document.getElementById('modalDesc').innerText = p.desc;
+  document.getElementById('modalDesc').innerText = p.descricao;
   document.getElementById('fotoPrincipal').src = p.fotos[0];
 
   const miniaturas = document.getElementById('miniaturas');
@@ -205,7 +270,7 @@ window.renderizarCarrinho = function () {
   document.getElementById('total').innerText = formatBRL(subtotal);
 };
 
-// ========== WHATSAPP (UMA VIA APENAS) ==========
+// ========== WHATSAPP ==========
 window.finalizarPedidoWhatsApp = function () {
   if (carrinho.length === 0) {
     mostrarToast('⚠️ Seu carrinho está vazio!', 'erro');
@@ -240,12 +305,63 @@ window.finalizarPedidoWhatsApp = function () {
   mostrarToast('📲 Redirecionando para o WhatsApp...');
 };
 
-// ========== LOGIN / CADASTRO ==========
-function getUsuarios() { return JSON.parse(localStorage.getItem('mpf_usuarios')) || []; }
-function salvarUsuarios(lista) { localStorage.setItem('mpf_usuarios', JSON.stringify(lista)); }
-window.getUsuarioLogado = function () { return JSON.parse(localStorage.getItem('mpf_logado')) || null; };
-function salvarSessao(user) { localStorage.setItem('mpf_logado', JSON.stringify(user)); }
-function limparSessao() { localStorage.removeItem('mpf_logado'); }
+// ========== SESSÃO SUPABASE ==========
+const CHAVE_SESSAO_MPF = 'mpf_sessao_supabase';
+
+window.getUsuarioLogado = function () {
+  return JSON.parse(localStorage.getItem(CHAVE_SESSAO_MPF)) || null;
+};
+
+function salvarSessao(user) {
+  localStorage.setItem(CHAVE_SESSAO_MPF, JSON.stringify(user));
+}
+
+function limparSessao() {
+  localStorage.removeItem(CHAVE_SESSAO_MPF);
+}
+
+async function restaurarSessaoSupabase() {
+  try {
+    const { data: sessaoData, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+
+    const sessao = sessaoData.session;
+    if (!sessao) {
+      limparSessao();
+      document.body.classList.remove('modo-lojista');
+      atualizarBotaoLogin();
+      return;
+    }
+
+    const { data: perfil, error: erroPerfil } = await supabaseClient
+      .from('perfis')
+      .select('id, nome, telefone, tipo_conta, cnpj, status_aprovacao')
+      .eq('id', sessao.user.id)
+      .single();
+
+    if (erroPerfil) throw erroPerfil;
+
+    const usuario = {
+      id: perfil.id,
+      nome: perfil.nome,
+      email: sessao.user.email,
+      telefone: perfil.telefone || '',
+      tipo: perfil.tipo_conta,
+      cnpj: perfil.cnpj,
+      status_aprovacao: perfil.status_aprovacao
+    };
+
+    salvarSessao(usuario);
+    atualizarBotaoLogin();
+    atualizarModoLojista();
+    console.log('✅ Sessão Supabase restaurada!');
+  } catch (error) {
+    console.error('Erro ao restaurar sessão:', error);
+    limparSessao();
+    document.body.classList.remove('modo-lojista');
+    atualizarBotaoLogin();
+  }
+}
 
 document.getElementById('loginBtn')?.addEventListener('click', (e) => {
   e.preventDefault();
@@ -274,63 +390,143 @@ window.mudarAba = function (aba) {
   else if (aba === 'editar') { document.getElementById('formEditarPerfil').style.display = 'block'; }
 };
 
-window.fazerCadastro = function (e) {
+window.fazerCadastro = async function (e) {
   e.preventDefault();
   const nome = document.getElementById('cadNome').value.trim();
   const email = document.getElementById('cadEmail').value.trim().toLowerCase();
   const telefone = document.getElementById('cadTelefone').value.trim();
   const senha = document.getElementById('cadSenha').value;
   const senha2 = document.getElementById('cadSenha2').value;
-  if (senha !== senha2) { alert('⚠️ As senhas não coincidem!'); return; }
-  const usuarios = getUsuarios();
-  if (usuarios.some(u => u.email === email)) { alert('⚠️ E-mail já cadastrado.'); mudarAba('login'); return; }
-  const novoUser = { nome, email, telefone, senha };
-  usuarios.push(novoUser); salvarUsuarios(usuarios);
-  const { senha: _, ...userSemSenha } = novoUser;
-  salvarSessao(userSemSenha);
-  alert(`🎉 Bem-vindo(a), ${nome}!`);
-  mostrarAreaLogado(userSemSenha); atualizarBotaoLogin();
-};
+  const tipoConta = document.getElementById('tipoConta').value;
+  const cnpj = document.getElementById('cadCnpj')?.value.trim() || '';
 
-window.fazerLogin = function (e) {
+  if (senha !== senha2) { alert('⚠️ As senhas não coincidem!'); return; }
+
+  try {
+    // 1. Cria o usuário no Auth do Supabase
+    const { data: authData, error: authError } = await supabaseClient.auth.signUp({
+      email: email,
+      password: senha
+    });
+
+    if (authError) throw authError;
+
+    // 2. Salva o perfil na tabela 'perfis'
+    const { error: perfilError } = await supabaseClient
+      .from('perfis')
+      .insert([
+        {
+          id: authData.user.id,
+          nome: nome,
+          telefone: telefone,
+          tipo_conta: tipoConta,
+          cnpj: tipoConta === 'lojista' ? cnpj : null,
+          status_aprovacao: tipoConta === 'lojista' ? 'pendente' : 'aprovado'
+        }
+      ]);
+
+    if (perfilError) throw perfilError;
+
+    alert(`🎉 Bem-vindo(a), ${nome}! Sua conta foi criada.`);
+    mudarAba('login'); // Manda para o login após criar
+
+  } catch (error) {
+    console.error('Erro no cadastro:', error);
+    alert('❌ Não foi possível criar a conta: ' + error.message);
+  }
+};
+window.fazerLogin = async function (e) {
   e.preventDefault();
   const email = document.getElementById('loginEmail').value.trim().toLowerCase();
   const senha = document.getElementById('loginSenha').value;
-  
-  const usuarios = getUsuarios();
-  // Procura o usuário pelo e-mail e senha
-  const usuario = usuarios.find(u => u.email === email && u.senha === senha);
-  
-  if (!usuario) { 
-    alert('❌ E-mail ou senha incorretos.'); 
-    return; 
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password: senha });
+    if (error) throw error;
+
+    const { data: perfil, error: erroPerfil } = await supabaseClient
+      .from('perfis')
+      .select('id, nome, telefone, tipo_conta, cnpj, status_aprovacao')
+      .eq('id', data.user.id)
+      .single();
+
+    if (erroPerfil) throw erroPerfil;
+
+    const usuario = {
+      id: perfil.id,
+      nome: perfil.nome,
+      email: data.user.email,
+      telefone: perfil.telefone || '',
+      tipo: perfil.tipo_conta,
+      cnpj: perfil.cnpj,
+      status_aprovacao: perfil.status_aprovacao
+    };
+
+    salvarSessao(usuario);
+
+    if (usuario.tipo === 'lojista' && usuario.status_aprovacao !== 'aprovado') {
+      document.body.classList.remove('modo-lojista');
+      alert('⏳ Seu cadastro de lojista está aguardando aprovação. Você poderá acessar os preços especiais após a aprovação.');
+      mostrarAreaLogado(usuario);
+      atualizarBotaoLogin();
+      return;
+    }
+
+    mostrarAreaLogado(usuario);
+    atualizarBotaoLogin();
+    atualizarModoLojista();
+    renderizarProdutos(produtos);
+    alert(`🎉 Bem-vindo(a) de volta, ${usuario.nome}!`);
+
+  } catch (error) {
+    console.error('Erro no login Supabase:', error);
+    alert('❌ Não foi possível entrar: ' + error.message);
   }
-  
-  // Se achou, salva a sessão SEM a senha
-  const { senha: _, ...userSemSenha } = usuario;
-  salvarSessao(userSemSenha);
-  
-  // Atualiza a tela
-  mostrarAreaLogado(userSemSenha); 
-  atualizarBotaoLogin();
-  renderizarProdutos(produtos);
-  
-  alert(`🎉 Bem-vindo(a) de volta, ${usuario.nome}!`);
 };
-window.fazerLogout = function () {
+
+window.fazerLogout = async function () {
   if (!confirm('Deseja sair da conta?')) return;
-  limparSessao(); fecharModalLogin(); atualizarBotaoLogin(); mostrarToast('👋 Você saiu da conta.');
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) throw error;
+    limparSessao();
+    document.body.classList.remove('modo-lojista');
+    fecharModalLogin();
+    atualizarBotaoLogin();
+    mostrarToast('👋 Você saiu da conta.');
+  } catch (error) {
+    console.error('Erro ao sair:', error);
+    alert('Não foi possível sair da conta: ' + error.message);
+  }
 };
 
 window.mostrarAreaLogado = function (user) {
-  document.getElementById('formLogin').style.display = 'none';
-  document.getElementById('formCadastro').style.display = 'none';
-  document.getElementById('areaLogado').style.display = 'block';
-  document.getElementById('userNome').innerText = user.nome;
-  document.getElementById('userEmail').innerText = user.email;
-  document.getElementById('userTelefone').innerText = user.telefone;
-  document.getElementById('userAvatar').innerText = user.nome.charAt(0).toUpperCase();
-  document.getElementById('modalLogin').style.display = 'flex';
+  const formularios = ['formLogin', 'formCadastro', 'formRecuperar', 'formEditarPerfil'];
+  formularios.forEach(id => {
+    const elemento = document.getElementById(id);
+    if (elemento) elemento.style.display = 'none';
+  });
+
+  const area = document.getElementById('areaLogado');
+  if (area) area.style.display = 'block';
+
+  const preencher = (id, valor) => {
+    const elemento = document.getElementById(id);
+    if (elemento) elemento.innerText = valor || '';
+  };
+
+  preencher('userNome', user.nome);
+  preencher('userEmail', user.email);
+  preencher('userTelefone', user.telefone);
+
+  const avatar = document.getElementById('userAvatar');
+  if (avatar) {
+    avatar.innerText = (user.nome || '?').charAt(0).toUpperCase();
+  }
+
+  const modal = document.getElementById('modalLogin');
+  if (modal) modal.style.display = 'flex';
+  atualizarModoLojista();
 };
 
 window.atualizarBotaoLogin = function () {
@@ -355,35 +551,63 @@ window.cancelarEdicao = function() {
   document.getElementById('areaLogado').style.display = 'block';
 };
 
-window.salvarEdicaoPerfil = function(e) {
+window.salvarEdicaoPerfil = async function(e) {
   e.preventDefault();
   const userLogado = getUsuarioLogado();
   if (!userLogado) return;
+
   const novoNome = document.getElementById('editNome').value.trim();
   const novoTelefone = document.getElementById('editTelefone').value.trim();
-  let usuarios = getUsuarios();
-  const index = usuarios.findIndex(u => u.email === userLogado.email);
-  if (index !== -1) {
-    usuarios[index].nome = novoNome;
-    usuarios[index].telefone = novoTelefone;
-    salvarUsuarios(usuarios);
-    const { senha: _, ...userAtualizado } = usuarios[index];
+
+  if (!novoNome) { alert('Informe seu nome.'); return; }
+
+  try {
+    const { data, error } = await supabaseClient
+      .from('perfis')
+      .update({ nome: novoNome, telefone: novoTelefone })
+      .eq('id', userLogado.id)
+      .select('id,nome,telefone,tipo_conta,cnpj,status_aprovacao')
+      .single();
+
+    if (error) throw error;
+
+    const userAtualizado = {
+      ...userLogado,
+      nome: data.nome,
+      telefone: data.telefone || '',
+      tipo: data.tipo_conta,
+      cnpj: data.cnpj,
+      status_aprovacao: data.status_aprovacao
+    };
+
     salvarSessao(userAtualizado);
     alert('✅ Perfil atualizado!');
     document.getElementById('formEditarPerfil').style.display = 'none';
-    mostrarAreaLogado(userAtualizado); atualizarBotaoLogin();
+    mostrarAreaLogado(userAtualizado);
+    atualizarBotaoLogin();
+    atualizarModoLojista();
+  } catch (error) {
+    console.error('Erro ao atualizar perfil:', error);
+    alert('❌ Não foi possível atualizar seu perfil: ' + error.message);
   }
 };
 
-window.recuperarSenha = function(e) {
+window.recuperarSenha = async function(e) {
   e.preventDefault();
   const email = document.getElementById('recEmail').value.trim().toLowerCase();
-  const usuario = getUsuarios().find(u => u.email === email);
-  if (!usuario) { alert('❌ E-mail não encontrado.'); return; }
-  const msg = `*🔑 RECUPERAÇÃO DE SENHA - MPF*\n\nOlá, esqueci minha senha.\nMeu e-mail é: ${usuario.email}`;
-  window.open(`https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(msg)}`, '_blank');
-  alert('📲 Redirecionando para o WhatsApp...');
-  mudarAba('login');
+  if (!email) { alert('Informe seu e-mail.'); return; }
+
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: 'https://mpf-eletronicosweb.github.io/mpf-eletronicos/'
+    });
+    if (error) throw error;
+    alert('📧 Se o e-mail estiver cadastrado, você receberá as instruções para redefinir sua senha. Confira também o spam.');
+    mudarAba('login');
+  } catch (error) {
+    console.error('Erro na recuperação de senha:', error);
+    alert('❌ Não foi possível solicitar a recuperação: ' + error.message);
+  }
 };
 
 window.verMeusPedidos = function () {
@@ -397,7 +621,7 @@ window.enviarContato = function (e) {
   e.preventDefault(); alert('✅ Mensagem enviada!'); e.target.reset();
 };
 
-// ========== PWA / SERVICE WORKER ==========
+// ========== PWA ==========
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').then(reg => console.log('✅ SW registrado!')).catch(err => console.warn('⚠️ SW falhou:', err));
@@ -423,41 +647,107 @@ btnInstall?.addEventListener('click', async () => {
 btnDismiss?.addEventListener('click', () => { banner?.classList.remove('show'); localStorage.setItem('pwa_dismissed', 'true'); });
 window.addEventListener('appinstalled', () => { banner?.classList.remove('show'); mostrarToast('🎉 App instalado!'); });
 
-// Inicialização
-document.addEventListener('DOMContentLoaded', () => {
-  atualizarContador(); atualizarBotaoLogin();
+// ========== INICIALIZAÇÃO ==========
+document.addEventListener('DOMContentLoaded', async () => {
+  atualizarContador();
+  atualizarBotaoLogin();
+  
+  // 👇 ADICIONE ESTA LINHA AQUI 👇
+  renderizarProdutos(produtos); 
+  
+  await restaurarSessaoSupabase();
   console.log('✅ MPF Eletrônicos carregado com sucesso!');
 });
-// ============================================================
-// ========== CONTROLE DO PIX =================================
-// ============================================================
 
-window.abrirPix = function() {
+// ========== LÓGICA DE LOJISTA ==========
+window.mudarTipoConta = function(tipo) {
+  const inputCnpj = document.getElementById('cadCnpj');
+  const tabConsumidor = document.getElementById('tabConsumidor');
+  const tabLojista = document.getElementById('tabLojista');
+  const inputTipo = document.getElementById('tipoConta');
+
+  if (!inputTipo || !inputCnpj) return;
+  inputTipo.value = tipo;
+
+  if (tipo === 'lojista') {
+    inputCnpj.style.display = 'block';
+    inputCnpj.required = true;
+    tabLojista?.classList.add('active');
+    tabConsumidor?.classList.remove('active');
+  } else {
+    inputCnpj.style.display = 'none';
+    inputCnpj.required = false;
+    inputCnpj.value = '';
+    tabConsumidor?.classList.add('active');
+    tabLojista?.classList.remove('active');
+  }
+};
+
+// ========== CONTROLE DO PIX DINÂMICO ==========
+const SUPABASE_FUNCTION_URL = 'https://anadnarqtcfqzmlqhqfv.supabase.co/functions/v1/gerar-pix';
+
+window.abrirPix = async function() {
   if (carrinho.length === 0) {
     if (typeof mostrarToast === 'function') mostrarToast('⚠️ Adicione itens no carrinho antes de pagar!', 'erro');
     else alert('Adicione itens no carrinho antes de pagar!');
     return;
   }
-  fecharCarrinho(); // Fecha a tela do carrinho
-  document.getElementById('modalPix').style.display = 'flex'; // Abre a tela do PIX
+  
+  const subtotalTexto = document.getElementById('subtotal').innerText;
+  const valorTotal = parseFloat(subtotalTexto.replace('R$', '').replace('.', '').replace(',', '.').trim());
+
+  try {
+    const btnPix = document.querySelector('button[onclick="abrirPix()"]');
+    const textoOriginal = btnPix.innerHTML;
+    btnPix.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Gerando PIX...';
+    btnPix.disabled = true;
+
+    const response = await fetch(SUPABASE_FUNCTION_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ valorTotal: valorTotal, descricao: 'Compra MPF Eletrônicos' }),
+    });
+
+    const data = await response.json();
+
+    if (data.sucesso) {
+      document.getElementById('chavePix').value = data.qrCode;
+      
+      const imgQr = document.querySelector('.pix-qrcode-box img');
+      if (imgQr) {
+        imgQr.src = `data:image/png;base64,${data.qrCodeBase64}`;
+      }
+
+      fecharCarrinho(); 
+      document.getElementById('modalPix').style.display = 'flex';
+    } else {
+      alert("Erro ao gerar PIX: " + (data.error || "Tente novamente."));
+    }
+  } catch (error) {
+    console.error("Erro:", error);
+    alert("Erro de conexão. Tente novamente.");
+  } finally {
+    const btnPix = document.querySelector('button[onclick="abrirPix()"]');
+    btnPix.innerHTML = '<i class="fas fa-qrcode"></i> Pagar com PIX';
+    btnPix.disabled = false;
+  }
 };
 
 window.fecharModalPix = function() {
   document.getElementById('modalPix').style.display = 'none';
-  abrirCarrinho(); // Volta para o carrinho se fechar o PIX
+  abrirCarrinho();
 };
 
 document.getElementById('modalPix')?.addEventListener('click', (e) => { 
   if (e.target.id === 'modalPix') fecharModalPix(); 
 });
 
-// Função para copiar a chave PIX
 window.copiarChavePix = function() {
   const input = document.getElementById('chavePix');
   if (!input) return;
   
   input.select();
-  input.setSelectionRange(0, 99999); // Para funcionar no celular
+  input.setSelectionRange(0, 99999);
   
   try {
     document.execCommand('copy');
@@ -474,7 +764,6 @@ window.copiarChavePix = function() {
   }
 };
 
-// Função para enviar no WhatsApp avisando que pagou
 window.confirmarPagamentoPix = function() {
   const user = getUsuarioLogado();
   let msg = `*💳 PEDIDO PAGO VIA PIX - MPF ELETRÔNICOS*\n\n`;
@@ -487,30 +776,4 @@ window.confirmarPagamentoPix = function() {
   
   window.open(`https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(msg)}`, '_blank');
   fecharModalPix();
-};
-// ========== LÓGICA DE LOJISTA (CORRIGIDO) ==========
-window.mudarTipoConta = function(tipo) {
-  console.log("Trocando para:", tipo); // Isso vai aparecer no console (F12) se o clique funcionar!
-  
-  const inputCnpj = document.getElementById('cadCnpj');
-  const tabConsumidor = document.getElementById('tabConsumidor');
-  const tabLojista = document.getElementById('tabLojista');
-  const inputTipo = document.getElementById('tipoConta');
-  
-  if (!inputTipo) {
-    console.error("Input hidden tipoConta não encontrado no HTML!");
-    return;
-  }
-  
-  inputTipo.value = tipo;
-
-  if (tipo === 'lojista') {
-    if (inputCnpj) inputCnpj.style.display = 'block';
-    if (tabLojista) tabLojista.classList.add('active');
-    if (tabConsumidor) tabConsumidor.classList.remove('active');
-  } else {
-    if (inputCnpj) inputCnpj.style.display = 'none';
-    if (tabConsumidor) tabConsumidor.classList.add('active');
-    if (tabLojista) tabLojista.classList.remove('active');
-  }
 };
