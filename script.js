@@ -23,7 +23,7 @@ const ENTREGA_STORAGE_KEY = 'mpf_entrega_v1';
 
 // ========== MERCADO PAGO - CHECKOUT TRANSPARENTE ==========
 // Public Key do Mercado Pago do mesmo ambiente do Access Token no Supabase.
-const MP_PUBLIC_KEY = 'APP_USR-174003dd-867e-4854-9fe3-381fb28c1021';
+const MP_PUBLIC_KEY = 'APP_USR-5a51d223-47ba-4145-ab7f-35c161fc6310';
 const MP_MAX_INSTALLMENTS = 12; // máximo exibido pelo Brick; até 3x sem juros é configurado na conta MP
 const CRIAR_PAGAMENTO_URL = `${SUPABASE_URL}/functions/v1/criar-pagamento`;
 
