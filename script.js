@@ -78,7 +78,7 @@ const produtos = [
     precoVarejo: 39.90,
     precoAtacado: 24.90,
     descricao: "Fone Bluetooth Com Tela Digital M10 (1 unidade).\n\nFone Bluetooth TWS M10 com display digital de carga. Conexão Bluetooth V5.3 (conforme embalagem), estojo de carregamento com indicador de bateria e design intra-auricular.\n\nPreço unitário: R$ 24,90 (atacado) / R$ 39,90 (varejo).",
-    fotos: ["img/fone-bluetooth-m10.png"]
+    fotos: ["fone-bluetooth-m10.png"]
   },
 
   // ===== PMCELL - KITS 8 (preço fixo, sem distinção) =====
@@ -132,7 +132,7 @@ const produtos = [
     precoVarejo: 119.70,
     precoAtacado: 74.70,
     descricao: "Kit com 3 fones Bluetooth M10 com tela digital de carga.\n\nConexão Bluetooth V5.3 (conforme embalagem), estojo de carregamento com indicador de bateria e design intra-auricular.\n\nTabela de Atacado:\nNo kit 3 a unidade sai a R$ 24,90 cada.\n\nPreço do kit: R$ 74,70 (atacado) / R$ 119,70 (varejo).",
-    fotos: ["img/fone-bluetooth-m10.png"]
+    fotos: ["fone-bluetooth-m10.png"]
   },
 
   // ===== PELÍCULAS - IPHONE =====
