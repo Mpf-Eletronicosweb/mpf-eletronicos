@@ -45,37 +45,55 @@
     </div>
   </header>
 
+  <!-- ===== PROMOÇÃO PIX ===== -->
+  <div class="promo-pix-bar">
+    <div class="container">
+      <span class="promo-pix-tag"><i class="fas fa-bolt"></i> PIX</span>
+      <span><strong>3% de desconto</strong> nos produtos</span>
+      <span class="promo-pix-sep">•</span>
+      <span class="promo-pix-local"><i class="fas fa-truck"></i> Entrega local grátis em Itaguaí</span>
+    </div>
+  </div>
+
   <!-- ===== SLIDER ===== -->
   <section class="slider">
-    <div class="slide active">
-      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=1600&q=80" alt="Fone Moderno">
+    <div class="slide slide-banner active">
+      <img src="img/banner-cabo.png" alt="Cabo Carregador Turbo Wallo B-11">
       <div class="slide-text">
-        <h2>Fones Modernos</h2>
-        <p>Som de alta qualidade com design premium</p>
+        <h2>Cabos Turbo Wallo</h2>
+        <p>Carregamento rápido de 66W, dados de até 480 Mbps e chip certificado.</p>
         <button class="btn-primary" onclick="document.querySelector('.produtos').scrollIntoView({behavior:'smooth'})">Ver Produtos</button>
       </div>
     </div>
-    <div class="slide">
-      <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=1600&q=80" alt="Bluetooth">
+    <div class="slide slide-banner">
+      <img src="img/banner-fonte.png" alt="Fonte USB H'Maston F001 3.1A">
       <div class="slide-text">
-        <h2>Tecnologia Bluetooth</h2>
-        <p>Conectividade sem fio para o seu dia a dia</p>
+        <h2>Fontes USB 3.1A</h2>
+        <p>Carregadores de parede bivolt com saída USB-A e corrente de até 3.1A.</p>
         <button class="btn-primary" onclick="document.querySelector('.produtos').scrollIntoView({behavior:'smooth'})">Ver Produtos</button>
       </div>
     </div>
-    <div class="slide">
-      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1600&q=80" alt="Smartphone">
+    <div class="slide slide-banner">
+      <img src="img/banner-fone.png" alt="Fone de Ouvido PMCELL FO-11">
       <div class="slide-text">
-        <h2>Smartphones</h2>
-        <p>Os melhores lançamentos do mercado</p>
+        <h2>Fones com Microfone</h2>
+        <p>Fone intra-auricular P2, com microfone e controle no cabo.</p>
         <button class="btn-primary" onclick="document.querySelector('.produtos').scrollIntoView({behavior:'smooth'})">Ver Produtos</button>
       </div>
     </div>
-    <div class="slide">
-      <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=1600&q=80" alt="Tablet">
+    <div class="slide slide-banner">
+      <img src="img/banner-carregador.png" alt="Carregador Veicular PMCELL CV-22">
       <div class="slide-text">
-        <h2>Tablets</h2>
-        <p>Potência e portabilidade em suas mãos</p>
+        <h2>Carregador Veicular</h2>
+        <p>Duas saídas USB 2.4A para carregar no carro, caminhão ou van.</p>
+        <button class="btn-primary" onclick="document.querySelector('.produtos').scrollIntoView({behavior:'smooth'})">Ver Produtos</button>
+      </div>
+    </div>
+    <div class="slide slide-banner">
+      <img src="img/banner-pelicula.png" alt="Película de Vidro 3D">
+      <div class="slide-text">
+        <h2>Películas de Vidro 3D</h2>
+        <p>Proteção para iPhone, Samsung, Motorola e Xiaomi.</p>
         <button class="btn-primary" onclick="document.querySelector('.produtos').scrollIntoView({behavior:'smooth'})">Ver Produtos</button>
       </div>
     </div>
@@ -110,6 +128,11 @@
         <h3>WALLO</h3>
       </div>
 
+      <div class="categoria-card" onclick="filtrarCategoria('M10')">
+        <img src="img/fone-bluetooth-m10.png" alt="M10">
+        <h3>M10</h3>
+      </div>
+
     </div> 
   </section>
 
@@ -123,7 +146,7 @@
       </button>
     </div>
     <div class="produtos-grid" id="produtosGrid"></div>
-  </section>>
+  </section>
 
   <!-- ===== MODAL DE PRODUTO ===== -->
   <div class="modal" id="modalProduto">
@@ -138,6 +161,7 @@
           <span class="marca" id="modalMarca"></span>
           <h2 id="modalNome"></h2>
           <p class="modal-preco" id="modalPreco"></p>
+          <p class="modal-preco-pix" id="modalPrecoPix"></p>
           <p class="modal-desc" id="modalDesc"></p>
           <button class="btn-primary" id="btnAddCarrinho">🛒 Adicionar ao Carrinho</button>
         </div>
@@ -153,21 +177,47 @@
       <div id="carrinhoItens" class="carrinho-itens"></div>
 
       <div class="carrinho-resumo" id="carrinhoResumo">
+        <div class="entrega-box">
+          <label class="entrega-label" for="cepInput">Calcular entrega</label>
+          <div class="input-group entrega-cep">
+            <input type="text" id="cepInput" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Digite seu CEP">
+            <button type="button" id="btnBuscarCep" onclick="buscarCep()">Calcular</button>
+          </div>
+          <small id="entregaStatus" class="entrega-status">Informe o CEP para calcular a entrega. Entrega local grátis em Itaguaí.</small>
+          <div id="entregaEndereco" class="entrega-endereco" style="display:none;">
+            <div id="entregaEnderecoTexto" class="entrega-endereco-texto"></div>
+            <div class="entrega-numero">
+              <input type="text" id="enderecoNumero" maxlength="20" placeholder="Número" aria-label="Número do endereço">
+              <input type="text" id="enderecoComplemento" maxlength="60" placeholder="Complemento (opcional)" aria-label="Complemento do endereço">
+            </div>
+          </div>
+        </div>
         <div class="linha-resumo">
           <span>Subtotal:</span>
           <strong id="subtotal">R$ 0,00</strong>
         </div>
         <div class="linha-resumo">
           <span>Frete:</span>
-          <strong id="frete">A combinar</strong>
+          <strong id="frete">Calcule pelo CEP</strong>
         </div>
         <div class="linha-resumo total">
-          <span>TOTAL:</span>
+          <span>TOTAL NO CARTÃO:</span>
           <strong id="total">R$ 0,00</strong>
         </div>
+        <div class="linha-resumo total-pix">
+          <span>NO PIX <small>(3% off nos produtos)</small>:</span>
+          <strong id="totalPix">R$ 0,00</strong>
+        </div>
+        <div id="fretePesadoAviso" class="frete-pesado-aviso" style="display:none;">
+          <i class="fas fa-info-circle"></i>
+          Pedido acima de 2 kg (estimado). O frete será calculado pelo atendimento — use o botão <strong>Finalizar no WhatsApp</strong>.
+        </div>
         
-        <button type="button" onclick="abrirPix()" style="width:100%; margin-top:15px; background: #00d4ff; color: #0a0e1a; padding: 16px; border: none; border-radius: 30px; font-weight: 700; font-size: 1.05rem; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;">
-          <i class="fas fa-qrcode"></i> Pagar com PIX
+        <button type="button" id="btnPagarPix" onclick="abrirPix()" style="width:100%; margin-top:15px; background: #00d4ff; color: #0a0e1a; padding: 16px; border: none; border-radius: 30px; font-weight: 700; font-size: 1.05rem; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;">
+          <i class="fas fa-qrcode"></i> Pagar com PIX (3% OFF)
+        </button>
+        <button type="button" class="btn-cartao" id="btnPagarCartao" onclick="abrirPagamentoCartao()">
+          <i class="fas fa-credit-card"></i> Pagar com cartão
         </button>
         <button class="btn-primary btn-finalizar" onclick="finalizarPedidoWhatsApp()">
           <i class="fab fa-whatsapp"></i> Finalizar no WhatsApp
@@ -241,11 +291,14 @@
 
       <form id="formLogin" class="auth-form" onsubmit="fazerLogin(event)">
         <h2>Bem-vindo! 👋</h2>
-        <input type="email" id="loginEmail" placeholder="E-mail" required>
-        <input type="password" id="loginSenha" placeholder="Senha" required>
+        <p id="avisoConfirmacao" class="auth-aviso" style="display:none;"></p>
+        <input type="email" id="loginEmail" placeholder="E-mail" autocomplete="email" required>
+        <input type="password" id="loginSenha" placeholder="Senha" autocomplete="current-password" required>
         <button class="btn-primary" type="submit">Entrar</button>
         <p class="auth-link">
           <a href="#" onclick="mudarAba('recuperar'); return false;">Esqueci minha senha</a>
+          &nbsp;·&nbsp;
+          <a href="#" id="btnReenviarConfirmacao" onclick="reenviarConfirmacao(); return false;">Reenviar confirmação</a>
         </p>
       </form>
 
@@ -259,22 +312,31 @@
 
         <input type="hidden" id="tipoConta" value="consumidor">
 
-        <input type="text" id="cadNome" placeholder="Nome completo / Nome Fantasia" required>
-        <input type="email" id="cadEmail" placeholder="E-mail" required>
-        <input type="tel" id="cadTelefone" placeholder="Telefone / WhatsApp" required>
+        <input type="text" id="cadNome" placeholder="Nome completo / Nome Fantasia" autocomplete="name" required>
+        <input type="email" id="cadEmail" placeholder="E-mail" autocomplete="email" required>
+        <input type="tel" id="cadTelefone" placeholder="Telefone / WhatsApp" autocomplete="tel" required>
         
-        <input type="tel" id="cadCnpj" placeholder="CNPJ (Apenas números)" style="display:none;" maxlength="14" oninput="this.value = this.value.replace(/[^0-9]/g, '')">         
-        <input type="password" id="cadSenha" placeholder="Senha (mín. 8 caracteres)" minlength="8" required>
-        <input type="password" id="cadSenha2" placeholder="Confirmar senha" minlength="8" required>
+        <input type="tel" id="cadCnpj" placeholder="CNPJ (Apenas números)" style="display:none;" maxlength="14" minlength="14" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '')">         
+        <input type="password" id="cadSenha" placeholder="Senha (mín. 8 caracteres)" minlength="8" autocomplete="new-password" required>
+        <input type="password" id="cadSenha2" placeholder="Confirmar senha" minlength="8" autocomplete="new-password" required>
         <button class="btn-primary" type="submit">Criar conta</button>
+        <p class="auth-help">Após criar a conta, enviamos um link de confirmação para o seu e-mail.</p>
       </form>
 
       <form id="formRecuperar" class="auth-form" style="display:none;" onsubmit="recuperarSenha(event)">
         <h2>Recuperar Senha 🔑</h2>
-        <p style="font-size: 0.85rem; color: #7a8599; text-align: center; margin-bottom: 15px;">Digite seu e-mail cadastrado e enviaremos a senha para o seu WhatsApp.</p>
-        <input type="email" id="recEmail" placeholder="Seu e-mail" required>
-        <button class="btn-primary" type="submit">Recuperar via WhatsApp</button>
+        <p style="font-size: 0.85rem; color: #7a8599; text-align: center; margin-bottom: 15px;">Digite seu e-mail cadastrado e enviaremos um link para redefinir sua senha.</p>
+        <input type="email" id="recEmail" placeholder="Seu e-mail" autocomplete="email" required>
+        <button class="btn-primary" type="submit">Enviar link de redefinição</button>
         <button type="button" class="btn-limpar" onclick="mudarAba('login')" style="margin-top:10px;">Voltar ao Login</button>
+      </form>
+
+      <form id="formNovaSenha" class="auth-form" style="display:none;" onsubmit="salvarNovaSenha(event)">
+        <h2>Nova senha 🔐</h2>
+        <p style="font-size: 0.85rem; color: #7a8599; text-align: center; margin-bottom: 15px;">Digite e confirme sua nova senha.</p>
+        <input type="password" id="novaSenha" placeholder="Nova senha (mín. 8 caracteres)" minlength="8" autocomplete="new-password" required>
+        <input type="password" id="novaSenha2" placeholder="Confirmar nova senha" minlength="8" autocomplete="new-password" required>
+        <button class="btn-primary" type="submit">Salvar nova senha</button>
       </form>
 
       <div id="areaLogado" style="display:none;">
@@ -307,6 +369,8 @@
     <div class="modal-content small pix-modal">
       <span class="close-modal" onclick="fecharModalPix()">&times;</span>
       <h2 style="text-align: center;">Pagamento via PIX</h2>
+      <p class="pix-valor">Valor no PIX: <strong id="pixValorFinal">R$ 0,00</strong></p>
+      <p class="pix-desconto">3% de desconto sobre os produtos. O frete não entra no desconto.</p>
       
       <div class="pix-titular">
         <strong>Recebedor:</strong>
@@ -327,6 +391,17 @@
           <i class="fab fa-whatsapp"></i> Já paguei, enviar no WhatsApp
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL PAGAMENTO COM CARTÃO ===== -->
+  <div class="modal" id="modalPagamentoCartao">
+    <div class="modal-content checkout-modal">
+      <span class="close-modal" onclick="fecharPagamentoCartao()">&times;</span>
+      <h2 style="text-align: center;">Pagamento com cartão</h2>
+      <p class="checkout-total">Total: <strong id="checkoutCartaoTotal">R$ 0,00</strong></p>
+      <div id="checkoutCartaoStatus" class="checkout-status" style="display:none;"></div>
+      <div id="paymentBrick_container"></div>
     </div>
   </div>
 
@@ -355,6 +430,7 @@
 
   <!-- SCRIPT -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://sdk.mercadopago.com/js/v2"></script>
   <script src="script.js"></script>
 </body>
 </html>
