@@ -379,26 +379,31 @@
       <h2 style="text-align: center;">Pagamento via PIX</h2>
       <p class="pix-valor">Valor no PIX: <strong id="pixValorFinal">R$ 0,00</strong></p>
       <p class="pix-desconto">3% de desconto sobre os produtos. O frete não entra no desconto.</p>
-      
-      <div class="pix-titular">
-        <strong>Recebedor:</strong>
-        <p>Marcos Paulo Ferreira Carvalho</p>
+
+      <div class="pix-email">
+        <label for="pixEmail">E-mail para receber a confirmação</label>
+        <input type="email" id="pixEmail" placeholder="seu@email.com" autocomplete="email" inputmode="email">
       </div>
 
-      <div class="pix-qrcode-box">
-        <img src="./qrcode-pix.png" alt="QR Code PIX" style="width: 180px; height: 180px; border-radius: 10px;">
-        <label>Chave PIX (Aleatória):</label>
+      <div id="pixStatus" class="checkout-status" style="display: none;"></div>
+
+      <div class="pix-qrcode-box" id="pixQrBox" style="display: none;">
+        <div id="pixQrFallback" style="display: none; justify-content: center;"></div>
+        <img id="pixQrImagem" src="" alt="QR Code PIX" style="width: 180px; height: 180px; border-radius: 10px;">
+        <label>PIX Copia e Cola:</label>
         <div class="input-group">
-          <input type="text" id="chavePix" value="67d7979c-5808-41d3-9b15-44037dfe66f7" readonly>
+          <input type="text" id="chavePix" value="" readonly>
           <button id="btnCopiarPix" onclick="copiarChavePix()"><i class="fas fa-copy"></i> Copiar</button>
         </div>
+        <a id="pixTicketLink" class="pix-ticket-link" href="#" target="_blank" rel="noopener" style="display: none;">Abrir PIX no Mercado Pago</a>
       </div>
 
       <div style="text-align: center; margin-top: 20px;">
-        <button class="btn-primary btn-finalizar" onclick="confirmarPagamentoPix()">
-          <i class="fab fa-whatsapp"></i> Já paguei, enviar no WhatsApp
+        <button id="btnGerarPix" class="btn-primary btn-finalizar" onclick="gerarPixAutomatico()">
+          <i class="fas fa-qrcode"></i> Gerar QR Code PIX
         </button>
       </div>
+      <p class="pix-aviso">O pagamento será confirmado automaticamente. O e-mail de confirmação será enviado assim que o Mercado Pago aprovar o PIX.</p>
     </div>
   </div>
 
@@ -439,6 +444,7 @@
   <!-- SCRIPT -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://sdk.mercadopago.com/js/v2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

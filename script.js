@@ -586,12 +586,20 @@ function calcularFreteEntrega(entrega) {
 }
 
 function calcularResumoPedido() {
-  const subtotal = carrinho.reduce((s, i) => s + i.preco * i.quantidade, 0);
+  const subtotalCents = carrinho.reduce(
+    (s, i) => s + Math.round(Number(i.preco || 0) * 100) * Number(i.quantidade || 0),
+    0,
+  );
+  const subtotal = subtotalCents / 100;
   const freteSobConsulta = freteSobConsultaAtual();
   const frete = freteSobConsulta ? 0 : calcularFreteEntrega(entregaAtual);
-  const total = subtotal + frete;
-  const descontoPix = Math.round(subtotal * DESCONTO_PIX * 100) / 100;
-  const totalPix = Math.round((total - descontoPix) * 100) / 100;
+  const freteCents = Math.round(frete * 100);
+  const totalCents = subtotalCents + freteCents;
+  const descontoPixCents = Math.round(subtotalCents * DESCONTO_PIX);
+  const totalPixCents = totalCents - descontoPixCents;
+  const total = totalCents / 100;
+  const descontoPix = descontoPixCents / 100;
+  const totalPix = totalPixCents / 100;
   return { subtotal, frete, total, descontoPix, totalPix, freteSobConsulta };
 }
 
@@ -1610,9 +1618,75 @@ window.mudarTipoConta = function(tipo) {
   }
 };
 
-// ========== CONTROLE DO PIX DINÂMICO ==========
-const SUPABASE_FUNCTION_URL = 'https://anadnarqtcfqzmlqhqfv.supabase.co/functions/v1/gerar-pix';
-let pixValorGerado = null;
+// ========== PIX AUTOMÁTICO (MERCADO PAGO / ORDERS API) ==========
+let pixPedidoAtual = null;
+
+function definirStatusPix(tipo, texto) {
+  const el = document.getElementById('pixStatus');
+  if (!el) return;
+  el.className = 'checkout-status' + (tipo ? ' status-' + tipo : '');
+  el.innerText = texto || '';
+  el.style.display = texto ? 'block' : 'none';
+}
+
+function limparPixModal() {
+  const qrBox = document.getElementById('pixQrBox');
+  if (qrBox) qrBox.style.display = 'none';
+  const img = document.getElementById('pixQrImagem');
+  if (img) {
+    img.removeAttribute('src');
+    img.style.display = 'block';
+  }
+  const fallback = document.getElementById('pixQrFallback');
+  if (fallback) {
+    fallback.innerHTML = '';
+    fallback.style.display = 'none';
+  }
+  const chave = document.getElementById('chavePix');
+  if (chave) chave.value = '';
+  const ticket = document.getElementById('pixTicketLink');
+  if (ticket) {
+    ticket.href = '#';
+    ticket.style.display = 'none';
+  }
+  definirStatusPix('', '');
+  pixPedidoAtual = null;
+}
+
+function mostrarQrPix(qrCode, qrBase64) {
+  const img = document.getElementById('pixQrImagem');
+  const fallback = document.getElementById('pixQrFallback');
+  if (!img || !fallback) return;
+
+  if (qrBase64) {
+    img.src = `data:image/png;base64,${qrBase64}`;
+    img.style.display = 'block';
+    fallback.innerHTML = '';
+    fallback.style.display = 'none';
+    return;
+  }
+
+  if (qrCode && window.QRCode) {
+    img.removeAttribute('src');
+    img.style.display = 'none';
+    fallback.innerHTML = '';
+    fallback.style.display = 'flex';
+    new window.QRCode(fallback, {
+      text: qrCode,
+      width: 180,
+      height: 180,
+      colorDark: '#000000',
+      colorLight: '#ffffff',
+      correctLevel: window.QRCode.CorrectLevel ? window.QRCode.CorrectLevel.M : 1,
+    });
+    return;
+  }
+
+  img.removeAttribute('src');
+  img.style.display = 'none';
+  fallback.innerHTML = '';
+  fallback.style.display = 'none';
+}
 
 window.abrirPix = async function() {
   if (carrinho.length === 0) {
@@ -1620,7 +1694,7 @@ window.abrirPix = async function() {
     else alert('Adicione itens no carrinho antes de pagar!');
     return;
   }
-  
+
   if (!validarEntregaParaPagamentoOnline()) return;
   sincronizarPrecosCarrinho();
   renderizarCarrinho();
@@ -1629,46 +1703,136 @@ window.abrirPix = async function() {
     mostrarToast(`⚠️ Pedido acima de ${PESO_LIMITE_FRETE_AUTOMATICO} kg: frete sob consulta. Finalize pelo WhatsApp.`, 'erro');
     return;
   }
+
   const valorTotal = Number(resumo.totalPix.toFixed(2));
   const pixValorEl = document.getElementById('pixValorFinal');
   if (pixValorEl) pixValorEl.innerText = formatBRL(valorTotal);
-  pixValorGerado = null;
+  limparPixModal();
+
+  const pixEmail = document.getElementById('pixEmail');
+  const usuario = getUsuarioLogado();
+  if (pixEmail && !pixEmail.value.trim() && usuario?.email) pixEmail.value = usuario.email;
+
+  fecharCarrinho();
+  document.getElementById('modalPix').style.display = 'flex';
+  if (pixEmail && !pixEmail.value.trim()) pixEmail.focus();
+};
+
+window.gerarPixAutomatico = async function() {
+  if (carrinho.length === 0) {
+    mostrarToast('⚠️ Adicione itens no carrinho antes de pagar!', 'erro');
+    return;
+  }
+
+  const emailInput = document.getElementById('pixEmail');
+  const email = (emailInput?.value || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert('Informe um e-mail válido para receber a confirmação do pedido.');
+    emailInput?.focus();
+    return;
+  }
+  if (!validarEntregaParaPagamentoOnline()) return;
+
+  sincronizarPrecosCarrinho();
+  renderizarCarrinho();
+  const resumo = calcularResumoPedido();
+  if (resumo.freteSobConsulta) {
+    mostrarToast(`⚠️ Pedido acima de ${PESO_LIMITE_FRETE_AUTOMATICO} kg: frete sob consulta. Finalize pelo WhatsApp.`, 'erro');
+    return;
+  }
+  const entrega = obterEntregaParaPedido();
+  if (!entrega) {
+    alert('Informe o endereço de entrega para gerar o PIX.');
+    return;
+  }
+
+  limparPixModal();
+  const btn = document.getElementById('btnGerarPix');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Gerando PIX...';
+  }
+  definirStatusPix('processando', 'Gerando QR Code PIX...');
 
   try {
-    const btnPix = document.querySelector('button[onclick="abrirPix()"]');
-    const textoOriginal = btnPix.innerHTML;
-    btnPix.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Gerando PIX...';
-    btnPix.disabled = true;
-
-    const response = await fetch(SUPABASE_FUNCTION_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ valorTotal: valorTotal, descricao: 'Compra MPF Eletrônicos' }),
-    });
-
-    const data = await response.json();
-
-    if (data.sucesso) {
-      pixValorGerado = valorTotal;
-      document.getElementById('chavePix').value = data.qrCode;
-      
-      const imgQr = document.querySelector('.pix-qrcode-box img');
-      if (imgQr) {
-        imgQr.src = `data:image/png;base64,${data.qrCodeBase64}`;
-      }
-
-      fecharCarrinho(); 
-      document.getElementById('modalPix').style.display = 'flex';
-    } else {
-      alert("Erro ao gerar PIX: " + (data.error || "Tente novamente."));
+    let token = null;
+    try {
+      const { data } = await supabaseClient.auth.getSession();
+      token = data?.session?.access_token || null;
+    } catch (erroSessao) {
+      token = null;
     }
-  } catch (error) {
-    console.error("Erro:", error);
-    alert("Erro de conexão. Tente novamente.");
-  } finally {
-    const btnPix = document.querySelector('button[onclick="abrirPix()"]');
-    btnPix.innerHTML = '<i class="fas fa-qrcode"></i> Pagar com PIX (3% OFF)';
-    btnPix.disabled = false;
+    const headers = { 'Content-Type': 'application/json', apikey: SUPABASE_KEY };
+    if (token) headers.Authorization = 'Bearer ' + token;
+
+    const valorPix = Number(resumo.totalPix.toFixed(2));
+    const resposta = await fetch(CRIAR_PAGAMENTO_URL, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        itens: carrinho.map(item => ({ id: item.id, quantidade: item.quantidade })),
+        metodo: 'pix',
+        pagamento: {
+          payer: { email },
+          transaction_amount: valorPix,
+        },
+        entrega,
+      }),
+    });
+    const dados = await resposta.json().catch(() => ({}));
+
+    if (!resposta.ok || !dados.sucesso) {
+      const mensagem = dados.mensagem || 'Não foi possível gerar o PIX. Tente novamente.';
+      definirStatusPix('erro', mensagem);
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-qrcode"></i> Tentar novamente';
+      }
+      return;
+    }
+
+    const qrCode = String(dados.qr_code || '');
+    const qrBase64 = String(dados.qr_code_base64 || '');
+    const ticketUrl = String(dados.ticket_url || '');
+    if (!qrCode && !qrBase64 && !ticketUrl) {
+      definirStatusPix('erro', 'O Mercado Pago não retornou o QR Code. Tente novamente.');
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-qrcode"></i> Tentar novamente';
+      }
+      return;
+    }
+
+    const chave = document.getElementById('chavePix');
+    if (chave) chave.value = qrCode;
+    const qrBox = document.getElementById('pixQrBox');
+    if (qrBox) qrBox.style.display = 'block';
+    mostrarQrPix(qrCode, qrBase64);
+
+    const ticket = document.getElementById('pixTicketLink');
+    if (ticket && ticketUrl) {
+      ticket.href = ticketUrl;
+      ticket.style.display = 'inline-block';
+    }
+
+    pixPedidoAtual = {
+      pedidoId: dados.pedido_id || null,
+      orderId: dados.order_id || null,
+      email,
+      valor: valorPix,
+    };
+    definirStatusPix('pendente', 'PIX gerado! Pague com o QR Code ou copie o código. A confirmação será enviada automaticamente por e-mail.');
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-sync"></i> Gerar novo PIX';
+    }
+  } catch (erro) {
+    console.error('Erro ao gerar PIX:', erro);
+    definirStatusPix('erro', 'Erro de conexão ao gerar o PIX. Tente novamente.');
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-qrcode"></i> Tentar novamente';
+    }
   }
 };
 
@@ -1701,30 +1865,6 @@ window.copiarChavePix = function() {
   } catch (err) {
     alert('Não foi possível copiar automaticamente. Por favor, selecione e copie manualmente.');
   }
-};
-
-window.confirmarPagamentoPix = function() {
-  const user = getUsuarioLogado();
-  const enderecoTexto = formatarEnderecoEntrega(entregaAtual);
-  const resumo = calcularResumoPedido();
-  const valorPix = pixValorGerado !== null ? pixValorGerado : resumo.totalPix;
-  let msg = `*💳 PEDIDO PAGO VIA PIX - MPF ELETRÔNICOS*\n\n`;
-  
-  if (user) {
-    msg += `*👤 CLIENTE:*\nNome: ${user.nome}\nTelefone: ${user.telefone}\n\n`;
-  }
-
-  if (enderecoTexto) {
-    msg += `*🚚 ENTREGA:*\n${enderecoTexto}\n\n`;
-  }
-
-  msg += `*💰 VALOR PAGO NO PIX:* ${formatBRL(valorPix)}\n`;
-  msg += `*⚡ DESCONTO APLICADO:* 3% sobre os produtos\n\n`;
-  
-  msg += `Olá! Acabei de realizar o pagamento do pedido via PIX. 😊\nSegue o comprovante em anexo.\n\nAguardo as instruções de entrega!`;
-  
-  window.open(`https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(msg)}`, '_blank');
-  fecharModalPix();
 };
 
 // ========== CHECKOUT TRANSPARENTE - CARTÃO DE CRÉDITO ==========
